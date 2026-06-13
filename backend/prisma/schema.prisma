@@ -1,0 +1,38 @@
+// 此 Prisma schema 文件用于定义数据库结构以及生成 Prisma Client，用于 Node.js 项目（后端为 NestJS 框架，数据库为 PostgreSQL）。
+
+// 1. Prisma Client 生成器配置
+generator client {
+  provider = "prisma-client-js" // 指定生成 JavaScript/TypeScript 客户端
+}
+
+// 2. 数据源配置（PostgreSQL）
+datasource db {
+  provider = "postgresql"                 // 使用 PostgreSQL 数据库
+  url      = env("DATABASE_URL")          // 从环境变量中获取数据库连接 URL
+}
+
+// 3. 用户表模型定义
+model User {
+  id        String   @id @default(uuid())               // 用户唯一主键，UUID 字符串，自动生成
+  username  String   @unique                           // 用户名，唯一
+  email     String   @unique                           // 邮箱，唯一
+  password  String                                     // 密码（密文存储）
+  createdAt DateTime @default(now()) @map("created_at")// 创建时间，数据库字段映射为 created_at
+  scores    Score[]                                    // 关联的分数（一个用户有多个分数记录）
+
+  @@map("users")                                       // 映射到数据库实际表名为 users
+}
+// 4. 分数表模型定义
+model Score {
+  id        String   @id @default(uuid())               // 分数记录主键，UUID 字符串，自动生成
+  userId    String   @map("user_id")                    // 关联的用户 id，映射数据库字段 user_id
+  gameId    String   @map("game_id")                    // 游戏 id，映射数据库字段 game_id
+  score     Int                                         // 分数值
+  createdAt DateTime @default(now()) @map("created_at") // 创建时间，字段映射为 created_at
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    // 关联 User 表，userId 字段外键，用户删除时级联删除分数
+
+  @@index([gameId, score(sort: Desc)]) // 建立索引，提升查询某个游戏 top 分数效率
+  @@index([userId, gameId])            // 建立联合索引，加速用户+游戏条件查询
+  @@map("scores")                      // 映射到数据库实际表名为 scores
+}

@@ -1,0 +1,39 @@
+{
+  // TypeScript 编译选项
+  "compilerOptions": {
+    // 指定模块代码生成方式为 commonjs，常用于 Node.js 环境
+    "module": "commonjs",
+    // 生成对应的 .d.ts 声明文件，方便类型推断和其他项目依赖
+    "declaration": true,
+    // 编译输出时移除注释
+    "removeComments": true,
+    // 启用装饰器元数据的发射，通常配合 reflect-metadata 使用
+    "emitDecoratorMetadata": true,
+    // 允许装饰器实验性语法
+    "experimentalDecorators": true,
+    // 允许从没有 default 导出的模块中默认导入内容
+    "allowSyntheticDefaultImports": true,
+    // 指定 ECMAScript 目标版本为 ES2021
+    "target": "ES2021",
+    // 生成 .js 对应的 .map 源码映射文件，便于调试
+    "sourceMap": true,
+    // 编译输出目录为 ./dist
+    "outDir": "./dist",
+    // 基础目录，解析非相对模块的基路径
+    "baseUrl": "./",
+    // 启用增量编译，可以提升二次编译速度
+    "incremental": true,
+    // 跳过库文件的类型检查，加快编译速度
+    "skipLibCheck": true,
+    // 严格的空值检查
+    "strictNullChecks": true,
+    // 不启动 noImplicitAny，允许隐式的 any 类型
+    "noImplicitAny": false,
+    // 不启动 strictBindCallApply
+    "strictBindCallApply": false,
+    // 文件名强制使用一致的大小写
+    "forceConsistentCasingInFileNames": false,
+    // 关闭 switch 结构中的 case 贯穿检查
+    "noFallthroughCasesInSwitch": false
+  }
+}
